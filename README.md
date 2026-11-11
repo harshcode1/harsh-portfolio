@@ -2,7 +2,7 @@
 
 Personal portfolio for Harsh Soni, Software Engineer at Nagarro and contributor to Phoenix OS (Nagarro Ventures Studios agentic framework). Positioned as an AI Systems Engineer with a Java/Spring Boot backend foundation.
 
-Live at: [harshsoni.dev](https://harshsoni.dev) <!-- update with actual URL -->
+Live at: [harsh-portfolio-psi-one.vercel.app](https://harsh-portfolio-psi-one.vercel.app/)
 
 ---
 
