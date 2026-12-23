@@ -13,7 +13,7 @@ import Effects          from './components/Effects.jsx'
 import AgentLoop        from './components/AgentLoop.jsx'
 import './App.css'
 
-const RESUME_URL = '/Harsh-Soni-Resume.pdf'
+const RESUME_URL = 'https://drive.google.com/file/d/1cB25IjeRLINwaL5STWixRZFiV4YZOklo/view'
 
 const navItems = [
   { id: 'home',       label: 'Home' },
