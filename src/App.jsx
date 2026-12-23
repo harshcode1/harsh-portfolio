@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
-  ArrowDown, BriefcaseBusiness, Download,
+  ArrowDown, ArrowUpRight, Award, BriefcaseBusiness, CheckCheck, Download, GraduationCap,
   Github, Linkedin, Mail, MapPin, Menu, X
 } from 'lucide-react'
 import ExperienceSection from './components/ExperienceSection.jsx'
 import ProjectsSection  from './components/ProjectsSection.jsx'
 import SkillsSection    from './components/SkillsSection.jsx'
 import ContactSection   from './components/ContactSection.jsx'
+import LearningSection  from './components/LearningSection.jsx'
+import AgentLoop        from './components/AgentLoop.jsx'
 import './App.css'
 
 const RESUME_URL = '/Harsh-Soni-Resume.pdf'
@@ -18,16 +20,18 @@ const navItems = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects',   label: 'Projects' },
   { id: 'skills',     label: 'Skills' },
+  { id: 'learning',   label: 'Learning' },
   { id: 'contact',    label: 'Contact' }
 ]
 
 const ROLES = [
-  'AI Systems Engineer',
-  'AI Adoption Engineer',
-  'Agentic Framework Builder',
-  'Full Stack Developer',
-  'Java · Spring Boot Dev'
+  'Agentic AI Engineer',
+  'Software Engineer',
+  'Multi-Agent Systems Builder',
+  'Always Learning'
 ]
+
+const AMAZON_CERT = 'https://drive.google.com/file/d/1V4rmHYpjghD-3Id72qTK7fu67MgWVMOP/view?usp=sharing'
 
 /* ─── Typewriter hook ──────────────────────────────────────────────────── */
 function useTypewriter(words) {
@@ -62,7 +66,7 @@ function StatCard({ value, label }) {
   return (
     <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-2.5 text-center backdrop-blur-sm">
       <p className="text-sm font-bold text-white">{value}</p>
-      <p className="mt-0.5 text-[11px] text-white/40 leading-tight">{label}</p>
+      <p className="mt-0.5 text-[11px] text-white/60 leading-tight">{label}</p>
     </div>
   )
 }
@@ -132,9 +136,9 @@ export default function App() {
   }, [])
 
   const stats = useMemo(() => [
-    { value: '24',       label: 'AI agents · Phoenix OS' },
-    { value: '1600+',    label: 'Codeforces rating' },
-    { value: 'Top 5%',   label: 'Amazon ML School \'23' }
+    { value: '239',  label: 'tests on TaskForge' },
+    { value: '500+', label: 'DSA problems solved' },
+    { value: '26',   label: 'REST endpoints in TaskForge' }
   ], [])
 
   return (
@@ -197,7 +201,7 @@ export default function App() {
               <button
                 key={id} type="button"
                 onClick={() => scrollTo(id)}
-                className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium ${activeSection === id ? 'bg-white/10 text-white' : 'text-white/55'}`}
+                className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium ${activeSection === id ? 'bg-white/10 text-white' : 'text-white/75'}`}
               >
                 {label}
               </button>
@@ -243,7 +247,7 @@ export default function App() {
                 >
                   <span className="avail-dot" />
                   <BriefcaseBusiness className="size-3.5" />
-                  Software Engineer · Nagarro · Jan 2025 – Present
+                  Software Engineer | Agentic AI Engineer · Nagarro
                 </motion.div>
 
                 {/* name */}
@@ -252,7 +256,7 @@ export default function App() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.65, delay: 0.08 }}
                 >
-                  <p className="mb-1 font-mono text-lg font-medium text-white/40 sm:text-xl">Hi, I'm</p>
+                  <p className="mb-1 font-mono text-lg font-medium text-white/60 sm:text-xl">Hi, I'm</p>
                   <h1
                     className="font-black tracking-tight text-white"
                     style={{ fontSize: 'clamp(2.8rem,6.5vw,4.8rem)', lineHeight: 1.05, letterSpacing: '-.03em' }}
@@ -262,12 +266,26 @@ export default function App() {
                   </h1>
                 </motion.div>
 
+                <motion.a
+                  href={AMAZON_CERT}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.16 }}
+                  className="award-badge mt-4"
+                >
+                  <Award className="size-4 shrink-0" />
+                  <span>Amazon ML Summer School ’23 · selected from 60,000+</span>
+                  <ArrowUpRight className="size-3.5 shrink-0" />
+                </motion.a>
+
                 {/* typewriter */}
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.4, delay: 0.22 }}
-                  className="mt-3 mb-5 flex items-center gap-2 font-mono text-base font-medium text-white/55 sm:text-lg"
+                  className="mt-3 mb-5 flex items-center gap-2 font-mono text-base font-medium text-white/75 sm:text-lg"
                 >
                   <span className="font-semibold" style={{ color: '#ffb020' }}>{role}</span>
                   <span className="tw-cursor" />
@@ -278,12 +296,10 @@ export default function App() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.3 }}
-                  className="mb-8 max-w-lg text-base leading-7 text-white/55"
+                  className="mb-8 max-w-lg text-base leading-7 text-white/75"
                 >
-                  I engineer Phoenix OS at Nagarro — an agentic framework where 24 specialized
-                  agents turn AI coding assistants into deterministic delivery systems. Outside
-                  of that: Spring Boot services, React interfaces, and side projects that ship,
-                  not just compile.
+                  I build AI-SDLC tooling and multi-agent workflows at Nagarro.
+                  Behind them: Spring Boot services, React interfaces and projects with real tests.
                 </motion.p>
 
                 {/* CTAs */}
@@ -311,13 +327,13 @@ export default function App() {
                   <a className="social-btn" href="https://github.com/harshcode1" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                     <Github className="size-4" />
                   </a>
-                  <a className="social-btn" href="https://linkedin.com/in/harsh-soni" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <a className="social-btn" href="https://www.linkedin.com/in/harsh-soni-885651221/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <Linkedin className="size-4" />
                   </a>
                   <a className="social-btn" href="mailto:harsh9995soni@gmail.com" aria-label="Email">
                     <Mail className="size-4" />
                   </a>
-                  <span className="flex items-center gap-1.5 text-xs text-white/35">
+                  <span className="flex items-center gap-1.5 text-xs text-white/60">
                     <MapPin className="size-3.5" />
                     Gurugram, India
                   </span>
@@ -346,78 +362,48 @@ export default function App() {
 
             </div>
 
-            {/* scroll indicator */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 1 }}
-              className="mt-16 hidden justify-center md:flex"
-            >
-              <button
-                type="button"
-                onClick={() => scrollTo('about')}
-                className="flex flex-col items-center gap-2 text-white/25 transition hover:text-white/50"
-                aria-label="Scroll down"
-              >
-                <span className="text-xs tracking-widest uppercase font-medium">Scroll</span>
-                <motion.div
-                  animate={{ y: [0, 5, 0] }}
-                  transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  <ArrowDown className="size-4" />
-                </motion.div>
-              </button>
-            </motion.div>
+            <div className="mt-12 mb-10">
+              <AgentLoop />
+            </div>
           </div>
         </section>
 
         {/* ── About ──────────────────────────────────────────────────────── */}
         <section id="about" className="section-shell">
-          <span className="section-index" aria-hidden="true">01 / 05</span>
+          <span className="section-index" aria-hidden="true">01 / 06</span>
           <div className="section-heading">
             <p className="eyebrow">About</p>
             <h2>A practical engineer with product instincts.</h2>
             <p>
-              I like work that sits close to real users and real systems — APIs that stay reliable,
-              dashboards that make decisions easier, and CI/CD pipelines that help teams ship fast.
+              I like work close to real users and real systems: APIs that stay reliable,
+              agents that can be trusted and pipelines that help teams ship fast.
             </p>
           </div>
 
           <div className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-3">
-            <AboutCard className="lg:col-span-2">
+            <AboutCard>
               <div className="skill-icon mb-4"><BriefcaseBusiness className="size-4" /></div>
-              <h3>What I bring</h3>
+              <h3>What I do</h3>
               <p className="mt-2.5 text-sm leading-7">
-                Part of the team building Phoenix OS — a Nagarro Ventures Studios agentic framework
-                making AI copilots deterministic for enterprise code generation. At Nagarro I work on
-                multi-agent orchestration, AI-driven DevOps automation, Spring Boot service layers,
-                and React interfaces. Amazon ML Summer School alum (top 5% from 60K+ applicants).
+                Multi-agent orchestration and AI-SDLC tooling, DevOps automation,
+                Spring Boot service layers and React interfaces.
               </p>
             </AboutCard>
 
             <AboutCard>
-              <h3>Education</h3>
-              <div className="mt-3 space-y-1">
-                <p className="text-sm font-semibold text-white/85">B.Tech Computer Science</p>
-                <p className="text-sm text-white/45">The NorthCap University, Gurugram · 2021–2025</p>
-              </div>
-            </AboutCard>
-
-            <AboutCard>
-              <h3>Recognition</h3>
-              <p className="mt-2.5 text-sm leading-7">
-                Amazon ML Summer School '23 (selected from 60,000+), AWS Cloud Developing &
-                Foundations certified. Codeforces Specialist (top 15%) with 1600+ rating.
-              </p>
-            </AboutCard>
-
-            <AboutCard className="lg:col-span-2">
+              <div className="skill-icon mb-4"><CheckCheck className="size-4" /></div>
               <h3>How I work</h3>
               <p className="mt-2.5 text-sm leading-7">
-                Spec before code, tests before "done," and a clear paper trail for every non-obvious
-                decision — habits I picked up building a framework whose entire job is making AI-assisted
-                delivery deterministic instead of a coin flip. Readable code and APIs that don't need a
-                Slack thread to understand are non-negotiable.
+                Spec before code, tests before “done”, and a clear written reason
+                for every non-obvious decision.
+              </p>
+            </AboutCard>
+
+            <AboutCard>
+              <div className="skill-icon mb-4"><GraduationCap className="size-4" /></div>
+              <h3>Education</h3>
+              <p className="mt-2.5 text-sm leading-7">
+                B.Tech Computer Science<br />The NorthCap University, Gurugram · 2021–2025
               </p>
             </AboutCard>
           </div>
@@ -426,18 +412,19 @@ export default function App() {
         <ExperienceSection />
         <ProjectsSection />
         <SkillsSection />
+        <LearningSection />
         <ContactSection resumeUrl={RESUME_URL} />
       </main>
 
       {/* ── Footer ─────────────────────────────────────────────────────── */}
       <footer className="border-t border-white/[0.06] px-4 py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-xs text-white/28">
+          <p className="text-xs text-white/60">
             © 2026 Harsh Soni · Built with React, Vite & Framer Motion
           </p>
           <div className="flex items-center gap-2.5">
             <a className="social-btn" href="https://github.com/harshcode1"    target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github className="size-3.5" /></a>
-            <a className="social-btn" href="https://linkedin.com/in/harsh-soni" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin className="size-3.5" /></a>
+            <a className="social-btn" href="https://www.linkedin.com/in/harsh-soni-885651221/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin className="size-3.5" /></a>
             <a className="social-btn" href="mailto:harsh9995soni@gmail.com" aria-label="Email"><Mail className="size-3.5" /></a>
           </div>
         </div>

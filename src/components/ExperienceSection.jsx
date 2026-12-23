@@ -4,19 +4,18 @@ import { Calendar, MapPin } from 'lucide-react'
 
 const experiences = [
   {
-    title: 'Software Engineer',
+    title: 'Software Engineer | Agentic AI Engineer',
     company: 'Nagarro',
     location: 'Gurugram',
     period: 'Jan 2025 – Present',
     current: true,
-    summary: 'Contributing to Phoenix OS — Nagarro Ventures Studios\' agentic framework for spec-driven development — while shipping Spring Boot services, React interfaces, and AI-driven DevOps automation at enterprise scale.',
+    summary: 'Building AI-SDLC tooling while shipping Spring Boot services, React interfaces and DevOps automation.',
     impact: [
-      'Engineering Phoenix OS as part of the core team — 24 specialized agents read/write against a 126-file memory layer to turn a non-deterministic AI coding assistant into a deterministic delivery system, tool-agnostic across Claude Code, Copilot, Codex, and Cursor.',
-      'Implemented "Explicit via Abstraction" — hard-coded decision rules drive deterministic behavior, executing consistently across GitHub/GitLab/Azure DevOps and Node/Python/Java stacks.',
-      'Designed a DevOps orchestration flow that one-shot-scaffolds an 18-file CI + DevSecOps pipeline (GitHub Actions, Gitleaks, SonarQube, Snyk) with PR-gated triggers.',
-      'Driving AI-SDLC adoption across client engineering teams — customizing Phoenix OS\'s agents, skills, and commands to each team\'s workflow for faster, cheaper releases.'
+      'Build multi-agent workflows that run across Claude Code, Copilot, Codex and Cursor.',
+      'Designed CI and DevSecOps automation (GitHub Actions, Gitleaks, SonarQube, Snyk) with PR-gated triggers.',
+      'Help engineering teams adopt AI-assisted delivery, shaped around how each team already ships.'
     ],
-    stack: ['Multi-agent Systems', 'AI Adoption', 'Java 8+', 'Spring Boot', 'React.js', 'TDD', 'JUnit', 'Mockito', 'Azure', 'AWS', 'GCP']
+    stack: ['Multi-agent Systems', 'AI-SDLC', 'Java', 'Spring Boot', 'React.js', 'JUnit', 'Mockito', 'AWS']
   },
   {
     title: 'Full Stack Intern',
@@ -24,13 +23,13 @@ const experiences = [
     location: 'Remote',
     period: 'Aug 2024 – Oct 2024',
     current: false,
-    summary: 'Led full-stack development in an Agile setup, revamping an AI assistant and improving engagement, site speed, and backend efficiency.',
+    summary: 'Full-stack work in an Agile team on an AI assistant product.',
     impact: [
-      'Revamped AI assistant + optimised backend APIs via SEO and Lighthouse audits — boosted user engagement by 25%, site speed by 30%, data efficiency by 40%.',
-      'Version-controlled features with Git in an Agile/Scrum workflow; collaborated on RESTful API integrations.',
-      'Maintained clean, modular backend code following established Java-style best practices.'
+      'Revamped the AI assistant and delivered new features on the main website.',
+      'Ran Lighthouse audits to improve site speed, and SEO changes for search visibility.',
+      'Collaborated on REST API integrations.'
     ],
-    stack: ['React', 'Node.js', 'REST APIs', 'Git', 'Agile/Scrum', 'SEO', 'Lighthouse']
+    stack: ['React', 'Node.js', 'REST APIs', 'Git', 'Lighthouse', 'SEO']
   }
 ]
 
@@ -49,14 +48,11 @@ export default function ExperienceSection() {
 
   return (
     <section id="experience" ref={sectionRef} className="section-shell">
-      <span className="section-index" aria-hidden="true">02 / 05</span>
+      <span className="section-index" aria-hidden="true">02 / 06</span>
       <div className="section-heading">
         <p className="eyebrow">Experience</p>
-        <h2>Engineering roles — AI systems to enterprise backends.</h2>
-        <p>
-          A timeline of positions where I contributed to agentic frameworks, shipped backend services,
-          automated CI/CD pipelines, and built product interfaces — all with quantified impact.
-        </p>
+        <h2>Where I have built.</h2>
+        <p>From a full-stack internship to agentic AI engineering.</p>
       </div>
 
       <div className="mx-auto max-w-4xl">
@@ -97,12 +93,12 @@ export default function ExperienceSection() {
               </div>
 
               {/* meta */}
-              <div className="mt-2.5 flex flex-wrap gap-4 text-xs text-white/40">
+              <div className="mt-2.5 flex flex-wrap gap-4 text-xs text-white/65">
                 <span className="inline-flex items-center gap-1.5"><Calendar className="size-3.5" />{exp.period}</span>
                 <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5" />{exp.location}</span>
               </div>
 
-              <p className="mt-3.5 text-sm text-white/58 leading-6">{exp.summary}</p>
+              <p className="mt-3.5 text-sm text-white/75 leading-6">{exp.summary}</p>
 
               <ul className="mt-4 space-y-2.5">
                 {exp.impact.map((item) => (

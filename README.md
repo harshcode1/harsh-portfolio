@@ -1,8 +1,8 @@
 # Harsh Soni — Portfolio
 
-Personal portfolio for Harsh Soni, Software Engineer at Nagarro and contributor to Phoenix OS (Nagarro Ventures Studios agentic framework). Positioned as an AI Systems Engineer with a Java/Spring Boot backend foundation.
+Personal portfolio of Harsh Soni, Software Engineer | Agentic AI Engineer.
 
-Live at: [harshsoni.dev](https://harshsoni.dev) <!-- update with actual URL -->
+Live at: [harsh-portfolio-psi-one.vercel.app](https://harsh-portfolio-psi-one.vercel.app)
 
 ---
 
@@ -20,27 +20,11 @@ Live at: [harshsoni.dev](https://harshsoni.dev) <!-- update with actual URL -->
 
 ## Features
 
-**Design**
-- Premium dark theme (`#09091a`) with glassmorphism cards and backdrop blur
-- SVG `feTurbulence` noise grain overlay (respects `prefers-reduced-motion`)
-- Mouse-tracked radial spotlight on hero — direct DOM writes, zero React re-renders
-- Dual-direction infinite skill marquee with fade mask edges
-- Scroll-driven timeline fill via `useScroll` + `useSpring` (Framer Motion)
-- Spinning conic-gradient ring around profile photo
-- Animated counters triggered on scroll into view
-
-**Content**
-- Hero with typewriter cycling: AI Systems Engineer → Agentic Framework Builder → Full Stack Developer → Java · Spring Boot Dev
-- Experience timeline: Nagarro (Phoenix OS LTM, DevXopsGuardian agent), TailorTalk, Amazon ML Summer School
-- 6 GitHub projects with filterable tabs (Featured / Full Stack / Frontend / All)
-- Skills grid with AI & Agentic Systems as the lead group + dual marquee
-- EmailJS contact form with graceful fallback when env vars are missing
-
-**Performance & Accessibility**
-- Mouse spotlight uses `spotlightRef` + direct DOM style mutation — no state re-renders on pointer events
-- `prefers-reduced-motion` disables noise animation
-- Project filter buttons expose `aria-pressed` for screen readers
-- Conditional GitHub link render (no empty `href` → localhost bug)
+- Hero with award badge, typewriter roles and an animated agent loop
+- Project cards with previews and expandable engineering notes
+- "Currently learning" roadmap
+- EmailJS contact form with a fallback when env vars are missing
+- Honors `prefers-reduced-motion`
 
 ---
 

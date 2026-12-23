@@ -1,25 +1,42 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, Github } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Github } from 'lucide-react'
 
 const projects = [
   {
     title: 'TaskForge',
+    image: '/projects/taskforge.svg',
+    docs: 'https://github.com/harshcode1/TaskForge/wiki',
     type: 'Full Stack',
-    problem: 'Self-hostable Jira alternatives usually skip the parts that are actually hard — real authorization, live multi-user sync, a test suite, a deployment story.',
+    problem: 'A project tracker where authorization and live sync actually work.',
     approach: 'A Spring Boot REST + WebSocket API with JWT auth and role-based authorization enforced at the service layer (not just the route), broadcasting task changes live over STOMP with a deliberately thin, broadcast-only payload — paired with a Next.js Kanban frontend, an AI task assistant with real graceful degradation, and a test suite on both sides.',
-    outcome: '25 endpoints, live collaboration over WebSocket, 93 tests, one Docker command to run the whole stack.',
+    outcome: '26 endpoints, live collaboration, 239 tests, one Docker command.',
     stack: ['Spring Boot 3.5.3', 'Spring Security 6', 'WebSocket/STOMP', 'Next.js 14', 'MySQL', 'JWT', 'OpenAI', 'Docker'],
     github: 'https://github.com/harshcode1/TaskForge',
     demo: '',
     featured: true
   },
   {
+    title: 'ai-video-pipeline',
+    image: '/projects/ai-video-pipeline.svg',
+    docs: 'https://github.com/harshcode1/ai-video-pipeline/wiki',
+    type: 'AI / Backend',
+    problem: 'AI image providers keep failing in the middle of long renders.',
+    approach: 'An abstract provider interface so switching APIs is a one-line config change, not a rewrite — plus HTTP failure classification so deterministic errors fail fast instead of burning retries on an unattended multi-hour render.',
+    outcome: 'Survived two provider outages with no rewrite.',
+    stack: ['Python', 'edge-tts', 'fal.ai (FLUX.2)', 'ffmpeg'],
+    github: 'https://github.com/harshcode1/ai-video-pipeline',
+    demo: '',
+    featured: true
+  },
+  {
     title: 'BetterMind',
+    image: '/projects/bettermind.webp',
+    docs: '',
     type: 'Full Stack',
-    problem: 'Mental-health apps often bolt on auth as an afterthought — a platform handling clinical assessment data can\'t.',
+    problem: 'Clinical assessment data needs security from day one.',
     approach: 'Custom JWT layer gating a TOTP 2FA challenge before token issuance, AES-encrypted sensitive fields, a reusable per-route rate limiter, and a guest mode that\'s structurally incapable of writing to the database.',
-    outcome: '2FA-gated auth, AES encryption at rest, zero-risk guest demo mode.',
+    outcome: '2FA sign-in, encryption at rest and a safe guest mode.',
     stack: ['Next.js 14', 'MongoDB', 'OpenAI', 'JWT + TOTP 2FA', 'Tailwind CSS'],
     github: 'https://github.com/harshcode1/BetterMind',
     demo: 'https://better-mind-mauve.vercel.app/',
@@ -27,32 +44,25 @@ const projects = [
   },
   {
     title: 'QueryConnect',
+    image: '/projects/queryconnect.svg',
+    docs: '',
     type: 'Full Stack',
-    problem: 'Most "full-stack" portfolios only ever show one frontend framework — wanted to prove Spring Boot fluency pairs with more than just React.',
+    problem: 'Show Spring Boot working with more than one frontend framework.',
     approach: 'A layered Spring Boot API (controller / service / repository / DTO) behind a JWT filter chain, paired with an Angular 19 standalone-component frontend using the modern functional-interceptor pattern.',
-    outcome: 'Two frameworks, one auth model, containerized end-to-end.',
+    outcome: 'A Q&A platform with Angular 19, containerized end to end.',
     stack: ['Spring Boot 3.4.5', 'Angular 19', 'MySQL', 'Docker'],
     github: 'https://github.com/harshcode1/QueryConnect',
     demo: '',
-    featured: true
-  },
-  {
-    title: 'ai-video-pipeline',
-    type: 'AI / Backend',
-    problem: 'AI image-generation providers keep dying mid-project — free tiers vanish, response shapes change without notice.',
-    approach: 'An abstract provider interface so switching APIs is a one-line config change, not a rewrite — plus HTTP failure classification so deterministic errors fail fast instead of burning retries on an unattended multi-hour render.',
-    outcome: 'Survived two live provider outages in production, zero rewrites.',
-    stack: ['Python', 'edge-tts', 'fal.ai (FLUX.2)', 'ffmpeg'],
-    github: 'https://github.com/harshcode1/ai-video-pipeline',
-    demo: '',
-    featured: true
+    featured: false,
   },
   {
     title: 'Cryptonite',
+    image: '/projects/cryptonite.webp',
+    docs: '',
     type: 'Frontend',
-    problem: 'Free-tier crypto APIs rate-limit aggressively — most weekend projects just show a spinner or crash when that happens.',
+    problem: 'Free crypto APIs rate-limit hard and apps go blank.',
     approach: 'Every CoinGecko call proxied through server-side routes behind a 4-layer fallback chain (fresh cache → live API → stale cache → static JSON → hardcoded defaults), so the UI never goes empty.',
-    outcome: 'Installable offline PWA that survives rate limits and dead connections alike.',
+    outcome: 'An installable trading simulator that stays up through limits.',
     stack: ['Next.js 14', 'React 18', 'CoinGecko API', 'Recharts'],
     github: 'https://github.com/harshcode1/Cryptonite',
     demo: 'https://cryptonite-seven-phi.vercel.app/',
@@ -96,6 +106,10 @@ function ProjectCard({ project, index }) {
       animate="visible"
       className="project-card group"
     >
+      <div className="project-shot">
+        <img src={project.image} alt={`${project.title} preview`} loading="lazy" width="960" height="600" />
+      </div>
+
       <div className="project-body">
         <div className="flex items-start justify-between gap-3">
           <span className="project-index">{String(index + 1).padStart(2, '0')} / {project.type}</span>
@@ -106,20 +120,13 @@ function ProjectCard({ project, index }) {
           {project.title}
         </h3>
 
-        <div className="spec-row">
-          <span className="spec-label">Problem</span>
-          <p className="spec-value">{project.problem}</p>
-        </div>
+        <p className="spec-value mt-2">{project.problem}</p>
+        <p className="outcome-headline mt-3">{project.outcome}</p>
 
-        <div className="spec-row">
-          <span className="spec-label">Approach</span>
+        <details className="how">
+          <summary>How it works</summary>
           <p className="spec-value">{project.approach}</p>
-        </div>
-
-        <div className="spec-row">
-          <span className="spec-label">Outcome</span>
-          <p className="outcome-headline">{project.outcome}</p>
-        </div>
+        </details>
 
         <div className="mt-4 flex flex-wrap gap-1.5">
           {project.stack.map((tech) => (
@@ -128,18 +135,14 @@ function ProjectCard({ project, index }) {
         </div>
 
         <div className="mt-auto pt-4 flex flex-wrap gap-2">
-          {project.github && (
-            <a className="action-link py-1.5 px-3 text-xs" href={project.github} target="_blank" rel="noopener noreferrer">
-              <Github className="size-3.5" />
-              Source
-            </a>
-          )}
-          {project.demo && (
-            <a className="action-link py-1.5 px-3 text-xs" href={project.demo} target="_blank" rel="noopener noreferrer">
-              <ArrowUpRight className="size-3.5" />
-              Live
-            </a>
-          )}
+          {[['Source', project.github, Github], ['Live', project.demo, ArrowUpRight], ['Docs', project.docs, BookOpen]]
+            .filter(([, href]) => href)
+            .map(([label, href, Icon]) => (
+              <a key={label} className="action-link py-1.5 px-3 text-xs" href={href} target="_blank" rel="noopener noreferrer">
+                <Icon className="size-3.5" />
+                {label}
+              </a>
+            ))}
         </div>
       </div>
     </motion.article>
@@ -157,14 +160,11 @@ const ProjectsSection = () => {
 
   return (
     <section id="projects" className="section-shell">
-      <span className="section-index" aria-hidden="true">03 / 05</span>
+      <span className="section-index" aria-hidden="true">03 / 06</span>
       <div className="section-heading">
         <p className="eyebrow">Projects</p>
-        <h2>Case studies, not a wall of tech logos.</h2>
-        <p>
-          Five projects, each broken down the way I'd explain it in an interview —
-          the problem, the approach, and what it actually shipped.
-        </p>
+        <h2>Projects that ship.</h2>
+        <p>The problem and the result up front. Open “How it works” for the engineering.</p>
       </div>
 
       <div className="mx-auto max-w-6xl">
@@ -201,7 +201,7 @@ const ProjectsSection = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3"
+            className="grid gap-5 items-start md:grid-cols-2 xl:grid-cols-3"
           >
             {filtered.map((project, index) => (
               <ProjectCard key={project.title} project={project} index={index} />

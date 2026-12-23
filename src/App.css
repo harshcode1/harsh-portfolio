@@ -38,8 +38,8 @@
   --ink-bg: #0a0a0a;
   --ink-bg-raised: #131311;
   --ink-paper: #f2efe6;
-  --ink-paper-dim: rgba(242, 239, 230, 0.58);
-  --ink-paper-dimmer: rgba(242, 239, 230, 0.36);
+  --ink-paper-dim: rgba(242, 239, 230, 0.78);
+  --ink-paper-dimmer: rgba(242, 239, 230, 0.58);
   --ink-line: rgba(242, 239, 230, 0.09);
   --ink-line-strong: rgba(242, 239, 230, 0.16);
   --signal: #ffb020;
@@ -92,8 +92,6 @@
 /* ─── Keyframes ─────────────────────────────────────────────────────────── */
 @keyframes cursor-blink  { 0%,100%{opacity:1} 50%{opacity:0} }
 @keyframes pulse-ring    { 0%{box-shadow:0 0 0 0 rgba(255,176,32,.45)} 70%{box-shadow:0 0 0 9px rgba(255,176,32,0)} 100%{box-shadow:0 0 0 0 rgba(255,176,32,0)} }
-@keyframes marquee-fwd   { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
-@keyframes marquee-rev   { 0%{transform:translateX(-50%)} 100%{transform:translateX(0)} }
 @keyframes float-y       { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 @keyframes glow-pulse    { 0%,100%{opacity:.35} 50%{opacity:.55} }
 @keyframes noise-scroll  { 0%{transform:translate(0,0)} 10%{transform:translate(-5%,-10%)} 20%{transform:translate(-15%,5%)} 30%{transform:translate(7%,-25%)} 40%{transform:translate(-5%,25%)} 50%{transform:translate(-15%,10%)} 60%{transform:translate(15%,0)} 70%{transform:translate(0,15%)} 80%{transform:translate(3%,35%)} 90%{transform:translate(-10%,10%)} 100%{transform:translate(0,0)} }
@@ -590,71 +588,6 @@
   line-height: 1.5;
 }
 
-/* ─── Marquee ───────────────────────────────────────────────────────────── */
-.marquee-wrap {
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  gap: .6rem;
-  animation: marquee-fwd 32s linear infinite;
-}
-.marquee-track-rev {
-  animation: marquee-rev 36s linear infinite;
-}
-.marquee-wrap:hover .marquee-track,
-.marquee-wrap:hover .marquee-track-rev {
-  animation-play-state: paused;
-}
-.marquee-tag {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  border-radius: 3px;
-  font-family: var(--font-mono);
-  font-size: .72rem;
-  font-weight: 500;
-  padding: .38rem .8rem;
-  border: 1px solid var(--ink-line-strong);
-  background: rgba(255,255,255,.02);
-  color: var(--ink-paper-dim);
-  transition: all 160ms ease;
-}
-.marquee-tag:hover {
-  border-color: var(--signal-line);
-  color: var(--signal);
-}
-
-/* ─── Counter card ──────────────────────────────────────────────────────── */
-.counter-card {
-  border: 1px solid var(--ink-line);
-  border-radius: var(--radius);
-  background: var(--ink-bg-raised);
-  padding: 1.2rem;
-  text-align: center;
-  transition: all 200ms ease;
-}
-.counter-card:hover {
-  border-color: var(--signal-line);
-}
-.counter-num {
-  font-family: var(--font-mono);
-  font-size: clamp(1.7rem, 4vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -.02em;
-  line-height: 1;
-  color: var(--signal);
-}
-.counter-label {
-  margin-top: .5rem;
-  font-size: .76rem;
-  color: var(--ink-paper-dimmer);
-  line-height: 1.4;
-}
-
 /* ─── Contact form ──────────────────────────────────────────────────────── */
 .contact-form {
   display: grid;
@@ -738,4 +671,57 @@ textarea.form-input { resize: vertical; }
   .tl-wrap { padding-left: 1.5rem; }
   .tl-dot { left: -1.96rem; top: 1.65rem; }
   .profile-ring { width: 140px; height: 140px; }
+}
+
+/* ─── Award badge ───────────────────────────────────────────────────────── */
+.award-badge {
+  display: inline-flex; align-items: center; gap: .55rem;
+  border: 1px solid var(--signal); border-radius: var(--radius);
+  background: linear-gradient(90deg, rgba(255,176,32,.2), rgba(255,176,32,.05));
+  color: var(--ink-paper); padding: .55rem .85rem;
+  font-family: var(--font-mono); font-size: .76rem; font-weight: 700;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.award-badge svg { color: var(--signal); }
+.award-badge:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,176,32,.2); }
+
+/* ─── Agent loop ────────────────────────────────────────────────────────── */
+.loop { max-width: 52rem; margin: 0 auto; text-align: center; }
+.loop-steps {
+  display: flex; justify-content: space-between; position: relative;
+  padding-bottom: 1.1rem;
+}
+.loop-steps::before {
+  content: ''; position: absolute; left: 3rem; right: 3rem; top: calc(50% - .55rem); bottom: 0;
+  border: 1px dashed var(--signal-line); border-radius: 0 0 6px 6px;
+}
+.loop-steps li {
+  position: relative; min-width: 6.5rem; padding: .65rem .4rem;
+  border: 1px solid var(--signal-line); border-radius: var(--radius);
+  background: var(--ink-bg-raised); color: var(--ink-paper);
+  font-family: var(--font-mono); font-size: .8rem; font-weight: 700; text-transform: uppercase;
+  animation: loop-step 6s linear infinite;
+}
+.loop figcaption { margin-top: .6rem; font-family: var(--font-mono); font-size: .72rem; color: var(--ink-paper-dimmer); }
+@keyframes loop-step {
+  0%, 18% { background: var(--signal); color: #14100a; box-shadow: 0 0 22px rgba(255,176,32,.45); }
+  24%, 100% { background: var(--ink-bg-raised); color: var(--ink-paper); box-shadow: none; }
+}
+
+/* ─── Project preview ───────────────────────────────────────────────────── */
+.project-shot { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--ink-line); }
+.project-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 500ms ease; }
+.project-card:hover .project-shot img { transform: scale(1.04); }
+.how { margin-top: .9rem; border-top: 1px solid var(--ink-line); padding-top: .7rem; }
+.how summary { cursor: pointer; font-family: var(--font-mono); font-size: .74rem; font-weight: 700; color: var(--signal); }
+.how p { margin-top: .5rem; }
+.level-active { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal-line), 0 14px 36px rgba(255,176,32,.12); }
+section[id] { scroll-margin-top: 3.5rem; }
+
+@media (max-width: 640px) {
+  .loop-steps li { min-width: 0; flex: 0 0 18.5%; font-size: .66rem; padding: .55rem 0; }
+  .loop-steps::before { left: 2rem; right: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loop-steps li, .profile-ring, .avail-dot { animation: none; }
 }

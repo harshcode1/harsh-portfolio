@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Consolas,Menlo,monospace">
+<rect width="960" height="600" fill="#100f0d"/>
+<defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#f2efe6" stroke-opacity=".05"/></pattern></defs><rect width="960" height="600" fill="url(#g)"/>
+<rect x="60" y="120" width="240" height="120" rx="10" fill="#181714" stroke="#ffb020" stroke-opacity=".6" stroke-width="2"/>
+<text x="180" y="174" text-anchor="middle" font-size="27" font-weight="700" fill="#f2efe6">Angular 19</text>
+<text x="180" y="208" text-anchor="middle" font-size="19" fill="#c9c4b6">frontend</text>
+<path d="M308 180H352" stroke="#ffb020" stroke-width="3" stroke-dasharray="7 7"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<rect x="360" y="120" width="240" height="120" rx="10" fill="#181714" stroke="#ffb020" stroke-opacity=".6" stroke-width="2"/>
+<text x="480" y="174" text-anchor="middle" font-size="27" font-weight="700" fill="#f2efe6">Spring Boot</text>
+<text x="480" y="208" text-anchor="middle" font-size="19" fill="#c9c4b6">layered API</text>
+<path d="M608 180H652" stroke="#ffb020" stroke-width="3" stroke-dasharray="7 7"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<rect x="660" y="120" width="240" height="120" rx="10" fill="#181714" stroke="#ffb020" stroke-opacity=".6" stroke-width="2"/>
+<text x="780" y="174" text-anchor="middle" font-size="27" font-weight="700" fill="#f2efe6">MySQL</text>
+<text x="780" y="208" text-anchor="middle" font-size="19" fill="#c9c4b6">persistence</text>
+<rect x="60" y="340" width="240" height="120" rx="10" fill="#181714" stroke="#ffb020" stroke-opacity=".6" stroke-width="2"/>
+<text x="180" y="394" text-anchor="middle" font-size="27" font-weight="700" fill="#f2efe6">Interceptor</text>
+<text x="180" y="428" text-anchor="middle" font-size="19" fill="#c9c4b6">attaches token</text>
+<path d="M308 400H352" stroke="#ffb020" stroke-width="3" stroke-dasharray="7 7"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<rect x="360" y="340" width="240" height="120" rx="10" fill="#181714" stroke="#ffb020" stroke-opacity=".6" stroke-width="2"/>
+<text x="480" y="394" text-anchor="middle" font-size="27" font-weight="700" fill="#f2efe6">JWT filter</text>
+<text x="480" y="428" text-anchor="middle" font-size="19" fill="#c9c4b6">checks it</text>
+<path d="M608 400H652" stroke="#ffb020" stroke-width="3" stroke-dasharray="7 7"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<rect x="660" y="340" width="240" height="120" rx="10" fill="#181714" stroke="#ffb020" stroke-opacity=".6" stroke-width="2"/>
+<text x="780" y="394" text-anchor="middle" font-size="27" font-weight="700" fill="#f2efe6">Docker</text>
+<text x="780" y="428" text-anchor="middle" font-size="19" fill="#c9c4b6">one compose file</text>
+<path d="M480 252V328" stroke="#ffb020" stroke-width="3" stroke-dasharray="7 7"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<text x="480" y="540" text-anchor="middle" font-size="22" fill="#ffb020">architecture: Q&amp;A platform</text></svg>

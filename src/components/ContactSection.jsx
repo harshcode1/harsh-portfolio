@@ -1,19 +1,18 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { AlertCircle, CheckCircle, Download, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react'
+import { AlertCircle, CheckCircle, Download, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react'
 import emailjs from '@emailjs/browser'
 
 const initialForm = { name: '', email: '', subject: '', message: '' }
 
 const contactLinks = [
   { label: 'Email',    value: 'harsh9995soni@gmail.com', href: 'mailto:harsh9995soni@gmail.com', icon: Mail },
-  { label: 'Phone',    value: '+91 8950775755',           href: 'tel:+918950775755',              icon: Phone },
   { label: 'Location', value: 'Gurugram, India',          href: 'https://maps.google.com/?q=Gurugram,India', icon: MapPin }
 ]
 
 const socialLinks = [
   { label: 'GitHub',   href: 'https://github.com/harshcode1',     icon: Github },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/harsh-soni', icon: Linkedin },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/harsh-soni-885651221/', icon: Linkedin },
   { label: 'Email',    href: 'mailto:harsh9995soni@gmail.com',      icon: Mail }
 ]
 
@@ -46,13 +45,13 @@ export default function ContactSection({ resumeUrl }) {
 
   return (
     <section id="contact" className="section-shell">
-      <span className="section-index" aria-hidden="true">05 / 05</span>
+      <span className="section-index" aria-hidden="true">06 / 06</span>
       <div className="section-heading">
         <p className="eyebrow">Contact</p>
         <h2>Have a role or project in mind?</h2>
         <p>
-          Send a message with context and timeline. Open to software engineering roles and
-          meaningful full-stack product work.
+          Send a message with context and timeline. Open to software and agentic AI
+          engineering roles.
         </p>
       </div>
 
@@ -114,7 +113,7 @@ export default function ContactSection({ resumeUrl }) {
                 >
                   <span className="skill-icon size-9 shrink-0"><Icon className="size-4" /></span>
                   <span>
-                    <span className="block text-[11px] text-white/35">{label}</span>
+                    <span className="block text-[11px] text-white/65">{label}</span>
                     <span className="block text-sm font-semibold text-white">{value}</span>
                   </span>
                 </a>
