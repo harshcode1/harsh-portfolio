@@ -43,6 +43,8 @@ export default function ContactSection({ resumeUrl }) {
     finally { setSending(false) }
   }
 
+  const mailto = `mailto:harsh9995soni@gmail.com?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`${form.message}\n\n${form.name}`)}`
+
   return (
     <section id="contact" className="section-shell">
       <span className="section-index" aria-hidden="true">06 / 06</span>
@@ -90,7 +92,7 @@ export default function ContactSection({ resumeUrl }) {
           </button>
 
           {status === 'success' && <p className="form-alert success"><CheckCircle className="size-4 shrink-0" />Message sent — I'll get back to you soon.</p>}
-          {status === 'error'   && <p className="form-alert error"><AlertCircle className="size-4 shrink-0" />Failed to send. Please email me directly.</p>}
+          {status === 'error'   && <p className="form-alert error"><AlertCircle className="size-4 shrink-0" /><span>The form could not send. <a className="underline" href={mailto}>Send it from your email app</a>; your text is filled in.</span></p>}
           {status === 'missing' && <p className="form-alert error"><AlertCircle className="size-4 shrink-0" />Email service not configured — use direct email.</p>}
         </motion.form>
 
