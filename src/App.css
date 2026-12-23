@@ -588,6 +588,71 @@
   line-height: 1.5;
 }
 
+/* ─── Marquee ───────────────────────────────────────────────────────────── */
+.marquee-wrap {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: .6rem;
+  animation: marquee-fwd 48s linear infinite;
+}
+.marquee-track-rev {
+  animation: marquee-rev 54s linear infinite;
+}
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap:hover .marquee-track-rev {
+  animation-play-state: paused;
+}
+.marquee-tag {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: .84rem;
+  font-weight: 500;
+  padding: .6rem 1.15rem;
+  border: 1px solid var(--ink-line-strong);
+  background: rgba(255,255,255,.02);
+  color: var(--ink-paper-dim);
+  transition: all 160ms ease;
+}
+.marquee-tag:hover {
+  border-color: var(--signal-line);
+  color: var(--signal);
+}
+
+/* ─── Counter card ──────────────────────────────────────────────────────── */
+.counter-card {
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  background: var(--ink-bg-raised);
+  padding: 1.2rem;
+  text-align: center;
+  transition: all 200ms ease;
+}
+.counter-card:hover {
+  border-color: var(--signal-line);
+}
+.counter-num {
+  font-family: var(--font-mono);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1;
+  color: var(--signal);
+}
+.counter-label {
+  margin-top: .5rem;
+  font-size: .76rem;
+  color: var(--ink-paper-dimmer);
+  line-height: 1.4;
+}
+
 /* ─── Contact form ──────────────────────────────────────────────────────── */
 .contact-form {
   display: grid;
@@ -724,4 +789,63 @@ section[id] { scroll-margin-top: 3.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .loop-steps li, .profile-ring, .avail-dot { animation: none; }
+}
+
+@keyframes marquee-fwd { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+@keyframes marquee-rev { from { transform: translateX(-50%) } to { transform: translateX(0) } }
+.marquee-band { margin: 0 -1rem 3rem; display: grid; gap: .75rem; }
+.marquee-tag { margin-right: 0; }
+
+/* ─── Page polish ───────────────────────────────────────────────────────── */
+.scroll-progress { position: fixed; inset: 0 0 auto 0; height: 2px; background: var(--signal); transform-origin: left; z-index: 60; }
+.to-top {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border: 1px solid var(--signal-line); border-radius: var(--radius);
+  background: rgba(19,19,17,.92); color: var(--signal); transition: all 180ms ease;
+}
+.to-top:hover { background: var(--signal); color: #14100a; transform: translateY(-3px); }
+
+/* cursor glow on every card */
+.card, .tl-card, .contact-form { position: relative; }
+.card::after, .tl-card::after, .contact-form::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,176,32,.11), transparent 70%);
+  opacity: 0; transition: opacity 250ms ease;
+}
+.card:hover::after, .tl-card:hover::after, .contact-form:hover::after { opacity: 1; }
+.card:hover { transform: translateY(-3px); }
+
+/* hero photo and numbers */
+.profile-ring { width: 264px; height: 264px; }
+.profile-ring-inner { box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 90px rgba(255,176,32,.16); }
+.stat-card { padding: .85rem .5rem; text-align: center; background: rgba(19,19,17,.85); }
+.stat-num { font-family: var(--font-mono); font-size: 1.45rem; font-weight: 800; color: var(--signal) !important; line-height: 1.1; }
+.stat-label { margin-top: .3rem; font-size: .7rem; line-height: 1.35 !important; }
+
+/* shine across the award badge */
+.award-badge { position: relative; overflow: hidden; }
+.award-badge::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent);
+  animation: shine 4.5s ease-in-out infinite;
+}
+@keyframes shine { 0%, 55% { left: -60% } 85%, 100% { left: 130% } }
+
+/* headings rise in as they scroll into view, where the browser supports it */
+@supports (animation-timeline: view()) {
+  .section-heading {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(28px) } to { opacity: 1; transform: none } }
+
+@media (max-width: 640px) {
+  .profile-ring { width: 200px; height: 200px; }
+  .to-top { right: .75rem; bottom: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .marquee-track-rev, .award-badge::after, .section-heading { animation: none; }
 }

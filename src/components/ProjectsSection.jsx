@@ -160,7 +160,7 @@ const ProjectsSection = () => {
 
   return (
     <section id="projects" className="section-shell">
-      <span className="section-index" aria-hidden="true">03 / 06</span>
+      <span className="section-index" aria-hidden="true">03 / 05</span>
       <div className="section-heading">
         <p className="eyebrow">Projects</p>
         <h2>Projects that ship.</h2>

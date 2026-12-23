@@ -12,6 +12,8 @@ const experiences = [
     summary: 'Building AI-SDLC tooling while shipping Spring Boot services, React interfaces and DevOps automation.',
     impact: [
       'Build multi-agent workflows that run across Claude Code, Copilot, Codex and Cursor.',
+      'Cut agent token consumption by about 20% through best-practice enforcement and context-window optimization.',
+      'Developed a Figma-to-code pipeline over MCP that generates React components with codebase-aware reuse at 95% accuracy.',
       'Designed CI and DevSecOps automation (GitHub Actions, Gitleaks, SonarQube, Snyk) with PR-gated triggers.',
       'Help engineering teams adopt AI-assisted delivery, shaped around how each team already ships.'
     ],
@@ -48,7 +50,7 @@ export default function ExperienceSection() {
 
   return (
     <section id="experience" ref={sectionRef} className="section-shell">
-      <span className="section-index" aria-hidden="true">02 / 06</span>
+      <span className="section-index" aria-hidden="true">02 / 05</span>
       <div className="section-heading">
         <p className="eyebrow">Experience</p>
         <h2>Where I have built.</h2>

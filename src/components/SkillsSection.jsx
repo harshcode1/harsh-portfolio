@@ -34,6 +34,10 @@ const skillGroups = [
   }
 ]
 
+/* Two marquee rows with different speeds + directions */
+const ROW_1 = ['Multi-agent AI', 'MCP', 'AI-SDLC', 'LLM Orchestration', 'Java', 'Spring Boot', 'React.js', 'Next.js 14', 'TypeScript', 'Node.js', 'Docker', 'AWS', 'Azure', 'GCP', 'Spring Security']
+const ROW_2 = ['Agentic Workflows', 'Prompt Engineering', 'TDD', 'JUnit', 'Mockito', 'CI/CD', 'GitHub Actions', 'SonarQube', 'System Design', 'Microservices', 'DSA', 'Tailwind CSS', 'DevSecOps', 'Hibernate']
+
 const ACHIEVEMENTS = [
   'Amazon ML Summer School ’23, selected from 60,000+ applicants',
   'Codeforces Specialist, 500+ DSA problems solved',
@@ -52,11 +56,24 @@ const cardVariants = {
 export default function SkillsSection() {
   return (
     <section id="skills" className="section-shell">
-      <span className="section-index" aria-hidden="true">04 / 06</span>
+      <span className="section-index" aria-hidden="true">04 / 05</span>
       <div className="section-heading">
         <p className="eyebrow">Skills</p>
         <h2>The stack I work with.</h2>
         <p>Agents on top, solid backend underneath.</p>
+      </div>
+
+      {/* moving skill rows, edge to edge */}
+      <div className="marquee-band">
+        {[[ROW_1, ''], [ROW_2, 'marquee-track-rev']].map(([row, direction]) => (
+          <div key={row[0]} className="marquee-wrap">
+            <div className={`marquee-track ${direction}`}>
+              {[...row, ...row, ...row, ...row].map((skill, i) => (
+                <span key={i} className="marquee-tag" aria-hidden={i >= row.length}>{skill}</span>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* skill group cards */}

@@ -8,7 +8,8 @@ import ExperienceSection from './components/ExperienceSection.jsx'
 import ProjectsSection  from './components/ProjectsSection.jsx'
 import SkillsSection    from './components/SkillsSection.jsx'
 import ContactSection   from './components/ContactSection.jsx'
-import LearningSection  from './components/LearningSection.jsx'
+import CountUp          from './components/CountUp.jsx'
+import Effects          from './components/Effects.jsx'
 import AgentLoop        from './components/AgentLoop.jsx'
 import './App.css'
 
@@ -20,7 +21,6 @@ const navItems = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects',   label: 'Projects' },
   { id: 'skills',     label: 'Skills' },
-  { id: 'learning',   label: 'Learning' },
   { id: 'contact',    label: 'Contact' }
 ]
 
@@ -28,7 +28,7 @@ const ROLES = [
   'Agentic AI Engineer',
   'Software Engineer',
   'Multi-Agent Systems Builder',
-  'Always Learning'
+  'AI-SDLC Builder'
 ]
 
 const AMAZON_CERT = 'https://drive.google.com/file/d/1V4rmHYpjghD-3Id72qTK7fu67MgWVMOP/view?usp=sharing'
@@ -62,11 +62,11 @@ function useTypewriter(words) {
 }
 
 /* ─── Hero stat card ───────────────────────────────────────────────────── */
-function StatCard({ value, label }) {
+function StatCard({ label, ...count }) {
   return (
-    <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-2.5 text-center backdrop-blur-sm">
-      <p className="text-sm font-bold text-white">{value}</p>
-      <p className="mt-0.5 text-[11px] text-white/60 leading-tight">{label}</p>
+    <div className="stat-card card">
+      <p className="stat-num"><CountUp {...count} /></p>
+      <p className="stat-label">{label}</p>
     </div>
   )
 }
@@ -136,13 +136,15 @@ export default function App() {
   }, [])
 
   const stats = useMemo(() => [
-    { value: '239',  label: 'tests on TaskForge' },
-    { value: '500+', label: 'DSA problems solved' },
-    { value: '26',   label: 'REST endpoints in TaskForge' }
+    { end: 20,  prefix: '~', suffix: '%', label: 'lower agent token use' },
+    { end: 95,  suffix: '%', label: 'Figma-to-code accuracy' },
+    { end: 500, suffix: '+', label: 'DSA problems solved' }
   ], [])
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#0a0a0a] text-white">
+
+      <Effects />
 
       {/* grain texture */}
       <div className="noise-overlay" aria-hidden="true" />
@@ -345,17 +347,17 @@ export default function App() {
                 initial={{ opacity: 0, scale: 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.7, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="flex flex-col items-center gap-5 lg:items-start"
+                className="flex flex-col items-center gap-7"
               >
                 {/* photo */}
-                <div className="profile-ring mx-auto lg:mx-0">
+                <div className="profile-ring mx-auto">
                   <div className="profile-ring-inner">
                     <img src="/profile.jpg" alt="Harsh Soni" />
                   </div>
                 </div>
 
                 {/* stat chips */}
-                <div className="grid w-full max-w-[190px] gap-2 lg:w-auto">
+                <div className="grid w-full max-w-[360px] grid-cols-3 gap-2.5">
                   {stats.map(s => <StatCard key={s.label} {...s} />)}
                 </div>
               </motion.div>
@@ -370,7 +372,7 @@ export default function App() {
 
         {/* ── About ──────────────────────────────────────────────────────── */}
         <section id="about" className="section-shell">
-          <span className="section-index" aria-hidden="true">01 / 06</span>
+          <span className="section-index" aria-hidden="true">01 / 05</span>
           <div className="section-heading">
             <p className="eyebrow">About</p>
             <h2>A practical engineer with product instincts.</h2>
@@ -412,7 +414,6 @@ export default function App() {
         <ExperienceSection />
         <ProjectsSection />
         <SkillsSection />
-        <LearningSection />
         <ContactSection resumeUrl={RESUME_URL} />
       </main>
 

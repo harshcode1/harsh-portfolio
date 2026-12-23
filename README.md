@@ -22,7 +22,7 @@ Live at: [harsh-portfolio-psi-one.vercel.app](https://harsh-portfolio-psi-one.ve
 
 - Hero with award badge, typewriter roles and an animated agent loop
 - Project cards with previews and expandable engineering notes
-- "Currently learning" roadmap
+- Moving skill rows, count-up numbers, scroll progress bar and card cursor glow
 - EmailJS contact form with a fallback when env vars are missing
 - Honors `prefers-reduced-motion`
 
