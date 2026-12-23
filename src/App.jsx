@@ -138,7 +138,7 @@ export default function App() {
   const stats = useMemo(() => [
     { end: 20,  prefix: '~', suffix: '%', label: 'lower agent token use' },
     { end: 95,  suffix: '%', label: 'Figma-to-code accuracy' },
-    { end: 500, suffix: '+', label: 'DSA problems solved' }
+    { end: 800, suffix: '+', label: 'DSA problems solved' }
   ], [])
 
   return (

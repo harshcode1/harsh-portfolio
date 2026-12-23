@@ -40,7 +40,7 @@ const ROW_2 = ['Agentic Workflows', 'Prompt Engineering', 'TDD', 'JUnit', 'Mocki
 
 const ACHIEVEMENTS = [
   'Amazon ML Summer School ’23, selected from 60,000+ applicants',
-  'Codeforces Specialist, 500+ DSA problems solved',
+  'Codeforces Specialist, 800+ DSA problems solved',
   'AWS Academy Cloud Developing',
   'AWS Academy Cloud Foundations'
 ]
